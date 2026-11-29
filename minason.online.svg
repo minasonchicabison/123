@@ -315,7 +315,17 @@
 		]]></script>
         <script type="text/javascript" src="./scramjet/scramjet.js"></script>
         <script type="text/javascript" src="./controller/controller.api.js"></script>
-        <script type="module" src="./assets/index-BMEcDcKJ.js"></script>
+        <script crossorigin="anonymous"><![CDATA[(function(){
+  import("./assets/index-BMEcDcKJ.js").catch(function(error) {
+    console.error("Minason Web application bundle failed to load:", error);
+    var status = document.getElementById("mw-boot-status");
+    var caption = document.getElementById("mw-boot-caption");
+    var screen = document.getElementById("mw-boot-screen");
+    if (caption) caption.textContent = "The browser app could not be loaded";
+    if (status) status.textContent = "APP BUNDLE ERROR — OPEN DEVELOPER CONSOLE";
+    if (screen) screen.classList.add("is-error");
+  });
+})();]]></script>
       </head>
       <body class="light-mode mw-starting">
         <div id="app"></div>
