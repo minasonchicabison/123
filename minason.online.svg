@@ -4,30 +4,7 @@
   <foreignObject x="0" y="0" width="100%" height="100%">
     <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
       <head>
-        <script type="text/javascript"><![CDATA[(function(){{
-          const XHTML_NS = "http://www.w3.org/1999/xhtml";
-          const foreignObject = document.querySelector("foreignObject");
-          const root = foreignObject && foreignObject.firstElementChild;
-          if (!root) throw new Error("Minason SVG root was not found.");
-          const originalCreateElement = document.createElement.bind(document);
-          const originalCreateElementNS = document.createElementNS.bind(document);
-          const originalGetElementById = document.getElementById.bind(document);
-          Object.defineProperty(document, "head", {{ get(){{ return root.querySelector("head"); }}, configurable:true }});
-          Object.defineProperty(document, "body", {{ get(){{ return root.querySelector("body"); }}, configurable:true }});
-          Object.defineProperty(document, "documentElement", {{ get(){{ return root; }}, configurable:true }});
-          document.createElement = function(tagName, options) {{
-            if (typeof tagName === "string") return originalCreateElementNS(XHTML_NS, tagName, options);
-            return originalCreateElement(tagName, options);
-          }};
-          document.createElementNS = function(namespaceURI, qualifiedName, options) {{
-            if (namespaceURI == null || namespaceURI === XHTML_NS) return originalCreateElementNS(XHTML_NS, qualifiedName, options);
-            return originalCreateElementNS(namespaceURI, qualifiedName, options);
-          }};
-          document.getElementById = function(id) {{
-            try {{ const local = root.querySelector("#" + CSS.escape(id)); if (local) return local; }} catch (_) {{}}
-            return originalGetElementById(id);
-          }};
-        }})();]]></script>
+        <script type="text/javascript"><![CDATA[(function(){const XHTML_NS="http://www.w3.org/1999/xhtml";const root=document.querySelector("foreignObject").firstElementChild;const originalCreateElement=document.createElement.bind(document);const originalCreateElementNS=document.createElementNS.bind(document);const originalGetElementById=document.getElementById.bind(document);Object.defineProperty(document,"head",{get(){return root.querySelector("head")},configurable:true});Object.defineProperty(document,"body",{get(){return root.querySelector("body")},configurable:true});Object.defineProperty(document,"documentElement",{get(){return root},configurable:true});document.createElement=function(tagName,options){if(typeof tagName==="string"){return originalCreateElementNS(XHTML_NS,tagName,options)}return originalCreateElement(tagName,options)};document.createElementNS=function(namespaceURI,qualifiedName,options){if(namespaceURI==null||namespaceURI===XHTML_NS){return originalCreateElementNS(XHTML_NS,qualifiedName,options)}return originalCreateElementNS(namespaceURI,qualifiedName,options)};document.getElementById=function(id){try{const local=root.querySelector("#"+CSS.escape(id));if(local)return local}catch(e){}return originalGetElementById(id)};})();]]></script>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="theme-color" content="#080812" />
